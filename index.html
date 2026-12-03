@@ -938,7 +938,7 @@ const FX=['Esa respuesta','Evitar la situación alivia un momento, pero mantiene
 const best=store.get('best',{quiz:0,sort:0,frame:0});
 const st={g:'quiz',qi:0,qa:[],qdone:false,gi:-1,score:0,streak:0,res:[],order:[],fi:0,fa:[],fdone:false};
 const pick=$('#gpick');
-const drawPick=()=>{pick.innerHTML=GAMES.map(g=>`<button class="gp" role="tab" data-g="${g[0]}" aria-selected="${st.g===g[0]}"><span class="pic" style="background:${g[3]}">${GI[g[0]]}</span><b>${g[1]}</b><small>${g[2]}</small><span class="meta"><span>${best[g[0]]?'Mejor: '+best[g[0]]+(g[0]==='sort'?' pts':g[0]==='quiz'?'/10':'/6'):'Sin jugar aún'}</span><em>Jugar →</em></span></button>`).join('');
+const drawPick=()=>{pick.innerHTML=GAMES.map(g=>`<button class="gp" role="tab" data-g="${g[0]}" aria-selected="${st.g===g[0]}"><span class="pic" style="background:${g[3]}">${GI[g[0]]}</span><b>${g[1]}</b><small>${g[2]}</small><span class="meta"><span>${best[g[0]]?'Mejor: '+best[g[0]]+(g[0]==='sort'?' pts':g[0]==='quiz'?'/10':'/6'):'Sin jugar aún'}</span><em>Jugar ▶</em></span></button>`).join('');
   $$('.gp',pick).forEach(b=>b.onclick=()=>{cancelAnimationFrame(gT);st.g=b.dataset.g;if(st.g==='sort'&&st.gi>=0&&st.gi<G.length)st.gi=-1;drawPick();render();$('#stage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})})};
 const stage=$('#stage');
 const render=()=>{stage.innerHTML='';const d=document.createElement('div');d.className='screen';stage.appendChild(d);
